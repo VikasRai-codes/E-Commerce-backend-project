@@ -1,0 +1,73 @@
+{
+    "openapi": "3.0.0",
+    "info":{
+        "version":"1.0.0",
+        "description": "APIs for E-commerce application",
+        "title": "E-commerce APIs"
+    },
+    "servers":[
+        {
+            "url":"http://localhost:3200"
+        }  
+    ],
+    "components":{
+        "securitySchemes":{
+            "JWT":{
+                "in":"header",
+                "name": "Authorization",
+                "type":"apiKey"
+            }
+        }
+    },
+    "paths":{
+        "/api/products":{
+            "get":{
+                "tags":["Products"],
+                "summary": "Products",
+                "description":"Get all products who has authorization",
+                "security":[{"JWT":{}}],
+                "responses":{
+                    "200":{
+                        "description":"OK"
+                    },
+                    "400":{
+                        "description":"Incorrect Credentials"
+                    }
+                }
+            }
+        },
+            
+        "/api/users/signin":{
+            "post":{
+                "tags":["Users"],
+                "summary": "Login",
+                "description":"User login to get token",
+                "requestBody":{
+                    "content":{
+                            "application/json":{
+                            "schema":{
+                                "type":"object",
+                                "properties":{
+                                    "email":{
+                                        "type":"string"
+                                    },
+                                    "password":{
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses":{
+                    "200":{
+                        "description":"OK"
+                    },
+                    "400":{
+                        "description":"Incorrect Credentials"
+                    }
+                }
+            }
+        }  
+    }
+}

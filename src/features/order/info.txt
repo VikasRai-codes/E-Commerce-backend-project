@@ -1,0 +1,7 @@
+Place Order.
+
+1. get cart items of user, calculate the total amount.
+2. create record for order.
+3. reduce to stcok(product quantity).
+4. clear cart.
+5.
